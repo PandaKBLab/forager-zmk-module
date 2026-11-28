@@ -1,53 +1,17 @@
-# Forager ZMK Module
+# Forager for Super nRF52840
 
-PandaKB firmware and ZMK module for the [Forager split keyboard](https://github.com/carrefinho/forager).
+PandaKB ZMK firmware for the [Forager split keyboard](https://github.com/carrefinho/forager) with a **NoLogo Super nRF52840 in the XIAO pin layout**. Use this branch when the boot drive is `NICENANO` and `INFO_UF2.TXT` reports `Board-ID: nRF52840-nicenano` and `SoftDevice: S140 version 6.1.1`. The board must physically have the XIAO pinout. For XIAO boards with S140 7.3.0, use [main](https://github.com/PandaKBLab/forager-zmk-module/tree/main).
 
-Use `main` for XIAO-compatible controllers with S140 7.3.0. For a NoLogo Super nRF52840 with XIAO pinout, a `NICENANO` boot drive and S140 6.1.1, use the [super-nrf52840 branch](https://github.com/PandaKBLab/forager-zmk-module/tree/super-nrf52840).
+## Download and flash
 
-[ZMK Studio](https://zmk.dev/docs/features/studio) is supported and enabled by default.
+1. Open [the branch's firmware builds](https://github.com/PandaKBLab/forager-zmk-module/actions/workflows/build.yml?query=branch%3Asuper-nrf52840). Select a successful run for `super-nrf52840` and download the `firmware` artifact. Extract the ZIP.
+2. Double-tap RESET on the left controller. Copy `forager-left-super-nrf52840.uf2` to the boot drive and let it restart. Repeat on the right with `forager-right-super-nrf52840.uf2`.
+3. Connect the left half over USB to test typing or open [ZMK Studio](https://zmk.studio/). Studio is enabled on the left and opens without a keyboard unlock gesture. The right half connects to the left wirelessly.
 
-Featuring the awesome [zmk-rgbled-widget by caksoylar](https://github.com/caksoylar/zmk-rgbled-widget).
+`settings-reset-super-nrf52840.uf2` is a separate recovery image. Use it only to erase saved settings, including pairing information. Flash the matching left or right image again afterward.
 
-# Usage
+## Build
 
-Add these lines to `config/west.yml` in your `zmk-config` repository:
+Push to this branch or select **Actions → Build ZMK firmware → Run workflow**, then choose `super-nrf52840`. The build matrix is in [build.yaml](build.yaml). The `super_nrf52840_s140_v6` shield selects the application region from `0x26000` up to, but excluding, `0xAD000` for all three builds. The keyboard uses the XIAO GPIO mapping and the [RGB LED widget](https://github.com/caksoylar/zmk-rgbled-widget).
 
-```yaml
-manifest:
-  remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
-    - name: pandakb
-      url-base: https://github.com/PandaKBLab
-    - name: caksoylar
-      url-base: https://github.com/caksoylar
-  projects:
-    - name: zmk
-      remote: zmkfirmware
-      revision: main
-      import: app/west.yml
-    - name: forager-zmk-module
-      remote: pandakb
-      revision: main
-    - name: zmk-rgbled-widget
-      remote: caksoylar
-      revision: main
-  self:
-    path: config
-```
-
-Then add `forager_left` and `forager_right` shields to your `build.yaml`:
-
-```yaml
----
-include:
-  - board: xiao_ble//zmk
-    shield: forager_left rgbled_adapter
-    snippet: studio-rpc-usb-uart
-  - board: xiao_ble//zmk
-    shield: forager_right rgbled_adapter
-```
-
-For more information on ZMK Modules and building locally, see [the ZMK docs page on modules.](https://zmk.dev/docs/features/modules)
-
-To customize behavior of the RGB LED, see [rgbled-widget documentation.](https://github.com/caksoylar/zmk-rgbled-widget)
+To use this module in a separate ZMK config, set the module's west revision to `super-nrf52840` and use the board, shields and Studio snippet from this branch's build matrix.

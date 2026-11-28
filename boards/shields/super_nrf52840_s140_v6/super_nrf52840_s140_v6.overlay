@@ -1,0 +1,16 @@
+/* NoLogo Super nRF52840 with the XIAO pinout and nice!nano UF2 0.6.0 / S140 6.1.1. */
+&reserved_partition_0 {
+    reg = <0x00000000 0x00026000>;
+};
+
+&flash0 {
+    partitions {
+        /delete-node/ partition@27000;
+
+        /* UF2 bootloader 0.6.0 accepts application writes below 0xAD000. */
+        code_partition: partition@26000 {
+            label = "Application";
+            reg = <0x00026000 0x00087000>;
+        };
+    };
+};
