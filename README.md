@@ -1,6 +1,8 @@
 # Forager ZMK Module
 
-This is the WELL-XX test and validation fork of the ZMK module for [the Forager keyboard](https://github.com/carrefinho/forager).
+PandaKB firmware and ZMK module for the [Forager split keyboard](https://github.com/carrefinho/forager).
+
+Use `main` for XIAO-compatible controllers with S140 7.3.0. For a NoLogo Super nRF52840 with XIAO pinout, a `NICENANO` boot drive and S140 6.1.1, use the [super-nrf52840 branch](https://github.com/PandaKBLab/forager-zmk-module/tree/super-nrf52840).
 
 [ZMK Studio](https://zmk.dev/docs/features/studio) is supported and enabled by default.
 
@@ -15,21 +17,21 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: well-xx                               # <---
-      url-base: https://github.com/WELL-XX        # <---
-    - name: caksoylar                             # <---
-      url-base: https://github.com/caksoylar      # <---
+    - name: pandakb
+      url-base: https://github.com/PandaKBLab
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: main
       import: app/west.yml
-    - name: forager-zmk-module                    # <---
-      remote: well-xx                             # <---
-      revision: main                              # <---
-    - name: zmk-rgbled-widget                     # <---
-      remote: caksoylar                           # <---
-      revision: main                              # <---
+    - name: forager-zmk-module
+      remote: pandakb
+      revision: main
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: main
   self:
     path: config
 ```
